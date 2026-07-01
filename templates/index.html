@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>STUDENT INFORMATION SYSTEM</h2>
+
+    <form>
+
+        <table class="form-table">
+
+            <tr>
+                <td>ID Number</td>
+                <td>
+                    <input
+                        type="number"
+                        name="id"
+                        id="id"
+                        value="{{ student['id'] if student else '' }}"
+                        required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Last Name</td>
+                <td>
+                    <input
+                        type="text"
+                        name="lastname"
+                        id="lastname"
+                        value="{{ student['lastname'] if student else '' }}">
+                </td>
+            </tr>
+
+            <tr>
+                <td>First Name</td>
+                <td>
+                    <input
+                        type="text"
+                        name="firstname"
+                        id="firstname"
+                        value="{{ student['firstname'] if student else '' }}">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Course</td>
+                <td>
+                    <input
+                        type="text"
+                        name="course"
+                        id="course"
+                        value="{{ student['course'] if student else '' }}">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Level</td>
+                <td>
+                    <input
+                        type="text"
+                        name="level"
+                        id="level"
+                        value="{{ student['level'] if student else '' }}">
+                </td>
+            </tr>
+
+        </table>
+
+        <div class="buttons">
+
+            <button formaction="/search" formmethod="post">
+                SEARCH
+            </button>
+
+            <button formaction="/add" formmethod="post">
+                ADD
+            </button>
+
+            <button formaction="/edit" formmethod="post">
+                EDIT
+            </button>
+
+            <button formaction="/delete" formmethod="post">
+                DELETE
+            </button>
+
+        </div>
+
+    </form>
+
+    <h3 class="status">{{ message }}</h3>
+
+    <table class="student-table">
+
+        <thead>
+            <tr>
+                <th>ID Number</th>
+                <th>Last Name</th>
+                <th>First Name</th>
+                <th>Course</th>
+                <th>Level</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for student in students %}
+
+        <tr>
+            <td>{{ student["id"] }}</td>
+            <td>{{ student["lastname"] }}</td>
+            <td>{{ student["firstname"] }}</td>
+            <td>{{ student["course"] }}</td>
+            <td>{{ student["level"] }}</td>
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>
